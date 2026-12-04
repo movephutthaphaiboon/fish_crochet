@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ทดสอบฟอนต์ | Font test</title>
+  <!-- Temporary page to pick a font. Will be removed once we decide. -->
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500&family=Sriracha&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .sample { font-size: clamp(30px, 8vw, 44px); line-height: 1.3; margin: 4px 0; }
+    .body-sample { font-size: 18px; margin: 6px 0 0; }
+    .label { font-family: system-ui, sans-serif; font-size: 14px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <h2 style="margin-top:24px">เลือกฟอนต์ไหนดี?</h2>
+    <section class="card" style="font-family:'Itim'">
+      <div class="label">A · Itim</div>
+      <div class="sample">ประมงพื้นบ้านยายม่อม ตราด</div>
+      <p class="body-sample">ออกแบบปลาของคุณ · บันทึกรูป · ส่งให้เราทาง LINE · ตัวละ 159 บาท</p>
+    </section>
+    <section class="card" style="font-family:'Mali'">
+      <div class="label">B · Mali</div>
+      <div class="sample">ประมงพื้นบ้านยายม่อม ตราด</div>
+      <p class="body-sample">ออกแบบปลาของคุณ · บันทึกรูป · ส่งให้เราทาง LINE · ตัวละ 159 บาท</p>
+    </section>
+    <section class="card" style="font-family:'Sriracha'">
+      <div class="label">C · Sriracha</div>
+      <div class="sample">ประมงพื้นบ้านยายม่อม ตราด</div>
+      <p class="body-sample">ออกแบบปลาของคุณ · บันทึกรูป · ส่งให้เราทาง LINE · ตัวละ 159 บาท</p>
+    </section>
+  </main>
+</body>
+</html>

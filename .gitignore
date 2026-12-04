@@ -1,0 +1,15 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+*.swp
+
+# Local Claude settings (personal, not part of the site)
+.claude/settings.local.json
+
+# Python cache (from local preview tools)
+__pycache__/

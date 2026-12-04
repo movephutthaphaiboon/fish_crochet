@@ -1,0 +1,7 @@
+# Store text files with LF line endings in the repo (avoids Windows CRLF warnings/diff noise)
+* text=auto eol=lf
+
+# Images are binary — never touch their bytes
+*.jpeg binary
+*.jpg binary
+*.png binary

@@ -1,0 +1,117 @@
+/* ===== Theme ===== */
+:root {
+  --kraft: #b89b72;          /* base kraft paper */
+  --kraft-light: #c9ad86;
+  --kraft-dark: #9c7f58;
+  --ink: #1d1a17;            /* black marker */
+  --ink-soft: #3b342d;
+  --hand: "Itim", "Mali", "Sriracha", system-ui, sans-serif;
+  --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px; /* hand-drawn box */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--hand);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--kraft);
+  /* Kraft paper: SVG fractal noise (fibers) + a few light/dark specks. No image files. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.22) 0 .8px, transparent 1.3px),
+    radial-gradient(circle at 63% 71%, rgba(255,255,255,.18) 0 .7px, transparent 1.2px),
+    radial-gradient(circle at 70% 80%, rgba(60,40,20,.28) 0 .9px, transparent 1.4px),
+    radial-gradient(ellipse at 50% 0%, var(--kraft-light), transparent 70%);
+  /* odd, unrelated tile sizes so the specks don't line up in a grid */
+  background-size: 220px 220px, 113px 97px, 71px 131px, 89px 59px, 100% 100%;
+}
+
+/* ===== Header ===== */
+.site-header {
+  text-align: center;
+  padding: 32px 16px 8px;
+}
+.hero-fish {
+  width: min(60vw, 240px);
+  height: auto;
+  transform: rotate(-3deg);
+}
+.shop-name {
+  margin: 8px 0 0;
+  font-size: clamp(30px, 8vw, 46px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: .5px;
+}
+.shop-name span { font-size: .85em; }
+.tagline { margin: 6px 0 0; color: var(--ink-soft); }
+
+/* ===== Layout ===== */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+}
+
+/* Hand-drawn marker box */
+.card {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  background: rgba(255, 248, 235, .12);
+}
+.card:nth-child(even) { border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px; }
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 400;
+  display: inline-block;
+  /* marker underline */
+  background: linear-gradient(transparent 78%, rgba(29,26,23,.85) 78%, rgba(29,26,23,.85) 88%, transparent 88%);
+}
+
+.muted { color: var(--ink-soft); }
+.price { font-size: 22px; margin: 8px 0 0; }
+.price strong { font-size: 1.4em; font-weight: 400; }
+
+/* ===== How to order ===== */
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  margin: 12px 0;
+  font-size: 22px;
+}
+.steps small {
+  grid-column: 2;
+  font-size: 16px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.step-num {
+  grid-row: span 2;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 3px solid var(--ink);
+  border-radius: 50% 45% 52% 48% / 48% 52% 45% 50%;
+  font-size: 22px;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  text-align: center;
+  padding: 8px 16px 32px;
+  color: var(--ink-soft);
+}
+.waves { width: min(80vw, 300px); height: 24px; }
+.waves path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }

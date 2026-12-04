@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" fill="none" stroke="#1d1a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Marker-style fish, inspired by the drawing on our paper bag -->
+  <!-- body -->
+  <path d="M10 66 C40 30, 110 22, 165 52 C172 57, 176 62, 178 66 C150 92, 70 108, 10 66 Z"/>
+  <!-- tail -->
+  <path d="M176 64 L222 34 C214 52, 214 74, 224 98 L176 70"/>
+  <path d="M188 60 L214 44 M190 70 L216 88 M192 65 L218 66" stroke-width="2.5"/>
+  <!-- dorsal fin -->
+  <path d="M78 34 L96 6 C110 12, 124 26, 132 38"/>
+  <path d="M92 32 L100 14 M104 34 L110 18 M116 36 L120 24" stroke-width="2.5"/>
+  <!-- small back fin -->
+  <path d="M142 46 L156 32 L160 54"/>
+  <!-- belly fins -->
+  <path d="M70 92 L80 112 L92 96"/>
+  <path d="M116 92 L118 108 L140 104 L138 88"/>
+  <path d="M124 94 L126 104 M131 92 L132 102" stroke-width="2.5"/>
+  <!-- eye -->
+  <circle cx="44" cy="58" r="4.5" fill="#1d1a17"/>
+  <!-- gill / pectoral fin -->
+  <path d="M74 68 L104 66 C108 72, 106 78, 100 80 L74 82 C70 76, 70 72, 74 68 Z"/>
+  <path d="M68 70 C64 78, 66 86, 72 90" stroke-width="3"/>
+</svg>
