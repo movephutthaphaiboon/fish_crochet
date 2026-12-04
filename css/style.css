@@ -82,6 +82,135 @@ h2 {
 .price { font-size: 22px; margin: 8px 0 0; }
 .price strong { font-size: 1.4em; font-weight: 400; }
 
+/* ===== Editor ===== */
+main { max-width: 980px; }
+.card:not(.editor) { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+h3 { margin: 14px 0 6px; font-size: 20px; font-weight: 400; }
+
+.fish-tabs { display: flex; gap: 8px; margin: 4px 0 12px; }
+.fish-tab {
+  flex: 1;
+  min-height: 52px;
+  padding: 6px 10px;
+  font: inherit; font-size: 19px; line-height: 1.2;
+  color: var(--ink);
+  background: transparent;
+  border: 3px solid var(--ink);
+  border-radius: 14px 22px 12px 20px / 20px 12px 22px 14px;
+  cursor: pointer;
+}
+.fish-tab small { display: block; font-size: 13px; color: var(--ink-soft); }
+.fish-tab[aria-selected="true"] { background: var(--ink); color: #f3e6cf; }
+.fish-tab[aria-selected="true"] small { color: #d9c8a8; }
+
+.editor-grid { display: grid; gap: 8px; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -20px;
+  padding: 6px 20px 2px;
+  /* same paper as the page so it looks like the fish sits on the bag */
+  background: inherit;
+  background-color: var(--kraft);
+  border-bottom: 2px dashed rgba(29,26,23,.35);
+}
+#preview {
+  display: block;
+  width: 100%;
+  height: 44vh;
+  min-height: 260px;
+  max-height: 520px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#preview .part { cursor: pointer; }
+#preview .part.selected .outline {
+  stroke: #fff8e8;
+  stroke-width: 3.5;
+  stroke-dasharray: 7 6;
+  animation: march 0.8s linear infinite;
+}
+#preview .part.painted { animation: pop .35s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes march { to { stroke-dashoffset: -13; } }
+@keyframes pop { 0% { opacity: .4; } 100% { opacity: 1; } }
+.hint { margin: 0; text-align: center; font-size: 15px; color: var(--ink-soft); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px;
+  padding: 4px 14px 4px 8px;
+  font: inherit; font-size: 17px; color: var(--ink);
+  background: rgba(255, 248, 235, .25);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip.active { background: var(--ink); color: #f3e6cf; }
+.chip .dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.chip.active .dot { border-color: #f3e6cf; }
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 10px;
+}
+.swatch {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 44px;
+  padding: 0;
+  font: inherit; font-size: 26px; color: var(--ink);
+  /* yarn ball: color + curved strands */
+  background:
+    repeating-linear-gradient(60deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 55%),
+    var(--c);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+.swatch.active { outline: 3px solid var(--ink); outline-offset: 3px; }
+.swatch.active::after {
+  content: "✓"; font-size: 22px; color: #fff;
+  text-shadow: 0 0 3px #000, 0 0 2px #000;
+}
+.swatch.more { background: repeating-linear-gradient(60deg, rgba(0,0,0,.08) 0 2px, transparent 2px 6px), var(--c); border-style: dashed; }
+.swatch.more input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.color-name { margin: 10px 0 0; min-height: 1.6em; }
+.color-name .code {
+  font-family: ui-monospace, monospace; font-size: 14px;
+  padding: 1px 6px; border: 1.5px solid var(--ink); border-radius: 6px;
+}
+.color-name small { color: var(--ink-soft); }
+
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn {
+  min-height: 48px;
+  padding: 6px 18px;
+  font: inherit; font-size: 18px;
+  color: #f3e6cf; background: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
+  cursor: pointer;
+}
+.btn-ghost { color: var(--ink); background: transparent; }
+
+@media (min-width: 760px) {
+  .editor-grid { grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .stage { margin: 0; padding: 0; border-bottom: 0; background: none; top: 12px; }
+  #preview { height: 70vh; max-height: 640px; }
+}
+
 /* ===== How to order ===== */
 .steps { list-style: none; padding: 0; margin: 0; }
 .steps li {
