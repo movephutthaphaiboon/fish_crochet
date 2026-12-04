@@ -281,12 +281,26 @@ h4 small { color: var(--ink-soft); }
 }
 
 /* ===== Save / LINE ===== */
-.order-actions { display: grid; gap: 12px; margin-top: 14px; }
+/* On phones the two buttons stick to the bottom while scrolling the editor */
+.order-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px -20px -18px;
+  padding: 10px 20px calc(12px + env(safe-area-inset-bottom));
+  background-color: var(--kraft);
+  border-top: 2px dashed rgba(29,26,23,.35);
+  border-radius: 0 0 18px 18px;
+}
+.order-actions .btn-big { min-height: 54px; font-size: 19px; padding: 6px 8px; white-space: nowrap; }
+@media (min-width: 560px) { .order-actions .btn-big { font-size: 22px; } }
 .btn-big { min-height: 60px; font-size: 22px; }
 .btn-line { background: #06c755; border-color: var(--ink); color: #fff; }  /* LINE green */
 .btn.loading { opacity: .6; cursor: progress; }
 .btn.loading::after { content: " …"; }
-@media (min-width: 560px) { .order-actions { grid-template-columns: 1fr 1fr; } }
 
 .overlay {
   position: fixed; inset: 0; z-index: 50;
@@ -362,3 +376,29 @@ body.no-scroll { overflow: hidden; }
 }
 .waves { width: min(80vw, 300px); height: 24px; }
 .waves path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+
+/* ===== Doodles & small polish ===== */
+.card { position: relative; }
+.doodle { position: absolute; pointer-events: none; opacity: .85; }
+.doodle-shell { width: 58px; top: -26px; right: 18px; transform: rotate(14deg); }
+.doodle-fish { width: 92px; top: -30px; right: 14px; transform: rotate(-8deg) scaleX(-1); }
+
+.tip {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: rgba(255, 248, 235, .3);
+}
+
+a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+button, a, input, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.chip:active, .btn:active, .swatch:active, .icon-btn:active { transform: scale(.96); }
+
+/* Respect "reduce motion" phone setting */
+@media (prefers-reduced-motion: reduce) {
+  #preview .part.selected .outline { animation: none; }
+  #preview .part.painted { animation: none; }
+}

@@ -167,9 +167,18 @@
   $("#btn-random").addEventListener("click", randomize);
   $("#btn-reset").addEventListener("click", resetColors);
 
-  var priceEl = document.querySelector(".price strong");
-  if (priceEl && window.SHOP) priceEl.textContent = window.SHOP.price;
+  // Fill shop settings from js/config.js
+  document.querySelectorAll(".price strong, .js-price").forEach(function (el) { el.textContent = SHOP.price; });
+  var footerLine = $("#footer-line");
+  if (footerLine) footerLine.href = "https://line.me/R/ti/p/" + encodeURIComponent(SHOP.lineOaId);
 
   if (window.initOrnamentUI) initOrnamentUI();
   render();
+
+  // Offline support + always-fresh files (see sw.js)
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* not critical */ });
+    });
+  }
 })();

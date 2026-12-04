@@ -230,7 +230,9 @@
 
   function openDialog() {
     $("#export-img").src = current.url;
-    $("#btn-share").hidden = !canShareFile();
+    $("#btn-share").hidden = !canShareFile() || inAppBrowser();
+    $("#btn-download").hidden = inAppBrowser(); // won't work there; long-press instead
+    $("#inapp-tip").hidden = !inAppBrowser();
     $("#export-dialog").hidden = false;
     document.body.classList.add("no-scroll");
   }
@@ -267,20 +269,23 @@
     finally { busy(btn, false); }
   });
 
-  // "ส่งให้เราทาง LINE": share the PNG straight into LINE (mobile),
-  // otherwise download it and open our LINE chat.
+  // In-app browsers (LINE, Facebook, Instagram) block downloads and file sharing.
+  function inAppBrowser() { return /\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent); }
+
+  // "ส่งให้เราทาง LINE": share the PNG straight into LINE (phone share sheet).
+  // If this browser can't share files (computer, or inside LINE/Facebook), show the
+  // picture with save + "open our LINE chat" buttons instead — every tap there is a
+  // fresh user tap, so downloads and new tabs aren't blocked.
   $("#btn-line").addEventListener("click", async function () {
     var btn = this;
     busy(btn, true);
     try {
       await build();
-      if (canShareFile()) {
+      if (canShareFile() && !inAppBrowser()) {
         var ok = await share();
         if (!ok) openDialog(); // share blocked (e.g. took too long): let them tap again
       } else {
-        download();
-        toast("บันทึกรูปแล้ว กำลังเปิด LINE ของร้าน… ส่งรูปให้เราในแชตได้เลย");
-        setTimeout(function () { window.location.href = lineUrl(); }, 900);
+        openDialog();
       }
     } catch (e) { toast("ขอโทษนะ ทำรูปไม่สำเร็จ ลองใหม่อีกครั้งนะ"); console.error(e); }
     finally { busy(btn, false); }

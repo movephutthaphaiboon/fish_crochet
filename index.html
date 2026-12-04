@@ -8,6 +8,13 @@
   <meta name="theme-color" content="#b89b72">
   <link rel="icon" href="assets/fish-doodle.svg" type="image/svg+xml">
 
+  <!-- Link preview when the URL is shared in LINE / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ออกแบบพวงกุญแจปลาถักของคุณเอง 🐟">
+  <meta property="og:description" content="เลือกสีไหมพรม ของห้อย ใส่ชื่อได้ แล้วส่งรูปมาสั่งทาง LINE · ตัวละ 159 บาท · ประมงพื้นบ้านยายม่อม ตราด">
+  <meta property="og:url" content="https://movephutthaphaiboon.github.io/fish_crochet/">
+  <meta property="og:locale" content="th_TH">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
@@ -73,11 +80,12 @@
 
       <div class="order-actions">
         <button type="button" id="btn-save" class="btn btn-big">บันทึกรูป 📷</button>
-        <button type="button" id="btn-line" class="btn btn-big btn-line">ส่งให้เราทาง LINE 💬</button>
+        <button type="button" id="btn-line" class="btn btn-big btn-line" aria-label="ส่งให้เราทาง LINE">ส่งทาง LINE 💬</button>
       </div>
     </section>
 
     <section id="how-to-order" class="card">
+      <img class="doodle doodle-shell" src="assets/shell-doodle.svg" alt="">
       <h2>วิธีสั่ง</h2>
       <ol class="steps">
         <li><span class="step-num">1</span> ออกแบบ <small>เลือกสีปลา ของห้อย และใส่ชื่อได้</small></li>
@@ -87,6 +95,7 @@
     </section>
 
     <section id="about" class="card">
+      <img class="doodle doodle-fish" src="assets/fish-doodle.svg" alt="">
       <h2>เกี่ยวกับเรา</h2>
       <p>
         ปลาทุกตัวถักมือทีละตัว โดยกลุ่มแม่ ๆ ชาวประมงพื้นบ้าน บ้านยายม่อม จังหวัดตราด
@@ -100,6 +109,7 @@
       <path d="M2 12 q 12 -10 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0"/>
     </svg>
     <p>ประมงพื้นบ้านยายม่อม · ตราด</p>
+    <p class="small">สั่งได้ทาง LINE <a id="footer-line" href="#">ประมงพื้นบ้านยายม่อม</a> · ตัวละ <span class="js-price">159</span> บาท</p>
   </footer>
 
   <!-- Saved-image dialog -->
@@ -109,6 +119,10 @@
       <h2 id="export-title">รูปของคุณพร้อมแล้ว!</h2>
       <img id="export-img" alt="รูปแบบปลาที่ออกแบบ">
       <p class="muted small">📱 ถ้าปุ่มดาวน์โหลดไม่ทำงาน ให้ <strong>กดค้างที่รูป</strong> แล้วเลือก “บันทึกรูปภาพ” ได้เลย</p>
+      <p id="inapp-tip" class="tip small" hidden>
+        ตอนนี้เปิดเว็บอยู่ในแอป LINE/Facebook ✨ <strong>กดค้างที่รูป → บันทึก</strong>
+        แล้วกด “เปิดแชต LINE ของร้าน” เพื่อส่งรูปให้เราได้เลย
+      </p>
       <div class="sheet-actions">
         <button type="button" id="btn-share" class="btn btn-line" hidden>แชร์ไป LINE 💬</button>
         <button type="button" id="btn-download" class="btn">ดาวน์โหลดรูป ⬇️</button>

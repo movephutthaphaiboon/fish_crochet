@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 72" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Marker-style scallop shell doodle -->
+  <path d="M40 62 L8 26 Q14 6 40 5 Q66 6 72 26 Z"/>
+  <path d="M40 60 L20 14 M40 60 L30 8 M40 60 L40 6 M40 60 L50 8 M40 60 L60 14" stroke-width="2"/>
+  <path d="M31 58 L28 68 L52 68 L49 58"/>
+</svg>
