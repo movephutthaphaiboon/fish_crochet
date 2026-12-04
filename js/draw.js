@@ -111,8 +111,9 @@
   }
 
   // ---------- clasp + cord ----------
-  function clasp(x, y) {
-    var BRASS = "#9a7b3f", BRASS_HI = "#c9a967";
+  function clasp(x, y, code) {
+    var c = (window.CLASPS || []).find(function (k) { return k.code === code; }) || { hex: "#9a7b3f", hi: "#c9a967" };
+    var BRASS = c.hex, BRASS_HI = c.hi;
     function wire(d, w) {
       return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (w + 4) + '" stroke-linecap="round"/>' +
         '<path d="' + d + '" fill="none" stroke="' + BRASS + '" stroke-width="' + w + '" stroke-linecap="round"/>' +
@@ -140,6 +141,8 @@
     var claspBottom = 6 + 112;
     var orn = window.drawOrnaments ? window.drawOrnaments(state, CX, claspBottom, CORD) : null;
     var fishTop = orn ? orn.mainBottom + 10 : claspBottom + 34;
+    // the classic fish is wide: hang it below the side strand so charms don't hide it
+    if (orn && state.fish === "classic") fishTop = Math.max(fishTop, orn.sideBottom - 30);
     var height = Math.max(fishTop + fish.height + 24, orn ? orn.sideBottom + 24 : 0);
 
     var body =
@@ -148,7 +151,8 @@
       cord(CX, claspBottom - 6, CX, fishTop + fish.attachY) +
       (orn ? orn.main : "") +
       '<g id="fish" transform="translate(' + CX + ' ' + fishTop + ')">' + fish.svg + '</g>' +
-      clasp(CX, 6);
+      (orn ? orn.front : "") +
+      clasp(CX, 6, state.ornaments && state.ornaments.clasp);
 
     return { viewBox: "0 0 " + VIEW_W + " " + Math.ceil(height), svg: body };
   };

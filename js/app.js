@@ -107,6 +107,7 @@
     renderPreview();
     renderParts();
     renderPalette();
+    if (window.renderOrnamentUI) renderOrnamentUI();
   }
 
   // ---------- actions ----------
@@ -162,5 +163,6 @@
   var priceEl = document.querySelector(".price strong");
   if (priceEl && window.SHOP) priceEl.textContent = window.SHOP.price;
 
+  if (window.initOrnamentUI) initOrnamentUI();
   render();
 })();
