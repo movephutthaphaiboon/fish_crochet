@@ -49,6 +49,20 @@
             <button type="button" id="btn-random" class="btn">สุ่มสี 🎲</button>
             <button type="button" id="btn-reset" class="btn btn-ghost">กลับเป็นสีเดิม</button>
           </div>
+
+          <!-- Ornaments -->
+          <h3>ของห้อย</h3>
+          <div class="strand-tabs">
+            <span>เพิ่มลงที่:</span>
+            <button type="button" class="chip strand-tab" data-strand="main">สายกลาง</button>
+            <button type="button" class="chip strand-tab" data-strand="side">สายข้าง</button>
+          </div>
+          <div id="orn-add" class="orn-add-grid"></div>
+          <p id="orn-full" class="muted small" hidden>สายนี้เต็มแล้วจ้า ลองเอาบางชิ้นออก หรือเพิ่มที่อีกสายนะ</p>
+          <div id="orn-lists"></div>
+
+          <h3>สีตะขอ</h3>
+          <div id="clasp-colors" class="chips"></div>
         </div>
       </div>
 
@@ -83,6 +97,7 @@
   <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/draw.js"></script>
+  <script src="js/ornaments.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
