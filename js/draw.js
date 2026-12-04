@@ -51,19 +51,13 @@
 
   // ---------- signature multi-layer fish ----------
   // Local coords: origin = tip of the head, fish hangs downward.
-  var BAND_W = [104, 116, 126, 134, 128];
+  var BAND_W = [104, 116, 126, 134, 140];
   var BAND_TILT = [-2, 1.5, -1, 2, -1.5]; // handmade wobble
 
-  // Each band flares out like a little skirt: narrow top, wide rounded bottom edge.
+  // Every band (including the last one) flares out like a little skirt:
+  // narrow top, wide bottom edge — the same triangle-ish shape as the head.
   function bandPath(i) {
-    var w = BAND_W[i] / 2, tw = w * 0.8, y = 84 + i * 36, h;
-    if (i === 4) { // last band: rounded tail end
-      h = 40;
-      return "M" + -tw + " " + y + " Q0 " + (y - 8) + " " + tw + " " + y +
-        " C" + (w + 6) + " " + (y + h) + " " + (w * 0.55) + " " + (y + h + 32) + " 0 " + (y + h + 32) +
-        " C" + (-w * 0.55) + " " + (y + h + 32) + " " + (-w - 6) + " " + (y + h) + " " + -tw + " " + y + " Z";
-    }
-    h = 48;
+    var w = BAND_W[i] / 2, tw = w * 0.8, y = 84 + i * 36, h = 48;
     return "M" + -tw + " " + y + " Q0 " + (y - 6) + " " + tw + " " + y +
       " L" + (w + 2) + " " + (y + h - 12) +
       " Q" + (w + 4) + " " + (y + h - 2) + " " + (w - 8) + " " + (y + h - 2) +
@@ -84,7 +78,7 @@
     s += '<path d="M-50 76 Q-56 92 -40 94 Q0 102 40 94 Q56 92 50 76" fill="none" stroke="rgba(40,25,10,.28)" stroke-width="8" transform="translate(0 5)" pointer-events="none"/>';
     s += yarnPart("head", "M-6 6 Q0 -3 6 6 L50 76 Q56 92 40 94 Q0 102 -40 94 Q-56 92 -50 76 Z", hexOf(colors.head));
     s += buttonEye(-10, 48, 14, hexOf(colors.eye));
-    return { svg: s, height: 304, attachY: 2 };
+    return { svg: s, height: 284, attachY: 2 };
   }
 
   // ---------- classic side-view fish ----------
