@@ -45,7 +45,7 @@
   window.APP = {
     get state() { return state; },
     drawState: function () {
-      return { fish: state.fish, colors: currentColors(), ornaments: state.ornaments };
+      return { fish: state.fish, colors: currentColors(), ornaments: state.ornaments, tag: state.tag || "" };
     },
     changed: function () { save(); render(); },
   };
@@ -157,6 +157,13 @@
   document.querySelectorAll(".fish-tab").forEach(function (b) {
     b.addEventListener("click", function () { state.fish = b.dataset.fish; save(); render(); });
   });
+  var tagInput = $("#tag-text");
+  tagInput.value = state.tag || "";
+  tagInput.addEventListener("input", function () {
+    state.tag = tagInput.value;
+    save(); renderPreview();
+  });
+
   $("#btn-random").addEventListener("click", randomize);
   $("#btn-reset").addEventListener("click", resetColors);
 

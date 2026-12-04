@@ -128,19 +128,50 @@
       '<path d="' + d + '" stroke="rgba(255,235,200,.35)" stroke-width="1.4" stroke-dasharray="2 4"/>';
   }
 
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Optional kraft-paper name tag hanging on the left of the clasp.
+  // In the PNG export the text is drawn by canvas instead (SVG images can't use web fonts),
+  // so we also return where the text goes.
+  function nameTag(text, claspBottom, withText) {
+    var size = 18;
+    var w = Math.max(64, Math.min(150, Array.from(text).length * 12 + 30)), h = 34;
+    var x = CX - 20 - w, y = claspBottom + 34; // tag top-left corner; right edge stays left of the main strand
+    var tx = x + w / 2, ty = y + h / 2 + 2;
+    var s = '<path d="M' + CX + ' ' + (claspBottom - 6) + ' Q' + (CX - 40) + ' ' + (claspBottom - 2) + ' ' + (tx) + ' ' + (y + 8) +
+      '" fill="none" stroke="' + CORD + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<g transform="rotate(-4 ' + tx + ' ' + ty + ')">' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="#e3cfa8" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<circle cx="' + tx + '" cy="' + (y + 7) + '" r="3" fill="' + CORD + '"/>' +
+      (withText ? '<text x="' + tx + '" y="' + (ty + 4) + '" font-family="Itim, sans-serif" font-size="' + size + '" text-anchor="middle" dominant-baseline="middle" fill="' + INK + '">' + esc(text) + '</text>' : "") +
+      '</g>';
+    return { svg: s, bottom: y + h, text: { x: tx, y: ty + 4, size: size, rotate: -4, value: text } };
+  }
+
   // ---------- full keychain ----------
-  // state = { fish: "layer"|"classic", colors: {...}, ornaments: {...} }
-  window.drawKeychain = function (state) {
+  // state = { fish, colors, ornaments, tag } ; opts.forExport = leave tag text out of the SVG
+  window.drawKeychain = function (state, opts) {
+    opts = opts || {};
     var fish = state.fish === "classic" ? classicFish(state.colors) : layerFish(state.colors);
     var claspBottom = 6 + 112;
     var orn = window.drawOrnaments ? window.drawOrnaments(state, CX, claspBottom, CORD) : null;
+    var tagText = (state.tag || "").trim();
+    var tag = tagText ? nameTag(tagText, claspBottom, !opts.forExport) : null;
     var fishTop = orn ? orn.mainBottom + 10 : claspBottom + 34;
-    // the classic fish is wide: hang it below the side strand so charms don't hide it
-    if (orn && state.fish === "classic") fishTop = Math.max(fishTop, orn.sideBottom - 30);
+    // the classic fish is wide: hang it below the side strand / tag so they don't hide it
+    if (state.fish === "classic") {
+      if (orn) fishTop = Math.max(fishTop, orn.sideBottom - 30);
+      if (tag) fishTop = Math.max(fishTop, tag.bottom + 4);
+    }
     var height = Math.max(fishTop + fish.height + 24, orn ? orn.sideBottom + 24 : 0);
 
     var body =
       defs() +
+      (tag ? tag.svg : "") +
       (orn ? orn.behind : "") +
       cord(CX, claspBottom - 6, CX, fishTop + fish.attachY) +
       (orn ? orn.main : "") +
@@ -148,7 +179,8 @@
       (orn ? orn.front : "") +
       clasp(CX, 6, state.ornaments && state.ornaments.clasp);
 
-    return { viewBox: "0 0 " + VIEW_W + " " + Math.ceil(height), svg: body };
+    return { viewBox: "0 0 " + VIEW_W + " " + Math.ceil(height), width: VIEW_W, height: Math.ceil(height),
+      svg: body, tagText: tag ? tag.text : null };
   };
 
   window.DRAW = { INK: INK, CORD: CORD, hexOf: hexOf, lum: lum, yarnPart: yarnPart };
